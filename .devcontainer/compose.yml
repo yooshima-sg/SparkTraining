@@ -1,0 +1,14 @@
+services:
+  devcontainer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - type: bind
+        source: ../..
+        target: /workspaces/
+    environment:
+      HADOOP_HOME: "/usr/local/hadoop"
+    command: sleep infinity
+    networks:
+      - default
